@@ -405,6 +405,19 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 - Gate: the owner asks the ten questions; for each, Claude calls the tool the README expects and
   every figure in the answer equals the file. The result is recorded in the README.
 
+### PHASE-4 - Publication
+
+- What: the server can be understood in seconds and installed with one command. Asked for by the
+  owner on 2026-12-22, before the repository becomes public.
+- Deliverables: a picture of a real answer in the README; the package `PetBreedsMcp` for nuget.org, a
+  .NET tool with the command `pet-breeds-mcp`, its own readme and the manifest `.mcp/server.json`; a
+  test that the manifest names the package and the version that is built; a check in CI that the
+  package does not name the folder it was built in (B5).
+- The owner releases `dev` to `main` and makes the repository public, which the picture in the readme
+  of the package needs, and then pushes the package. A version on nuget.org cannot be replaced.
+- Gate: `dotnet tool install --global PetBreedsMcp` installs the server from nuget.org, and Claude
+  answers a question through it.
+
 ### Later
 
 Serbian names (`Q-3`), and tools about the owner's pets through the PetsCare server once it exists.

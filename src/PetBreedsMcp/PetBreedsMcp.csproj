@@ -2,9 +2,32 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <!-- A client is told the plain version, without the commit. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <!-- What is published must not name the folder it was built in, which may hold a user name (SPEC
+       B5): it would be in the program and in the stack traces of its log. A debug build keeps the real
+       path, so that a debugger finds the source. This works in a git checkout only. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- The package on nuget.org: a tool that is installed with one command (SPEC PHASE-4). -->
+  <PropertyGroup>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>pet-breeds-mcp</ToolCommandName>
+    <PackageType>McpServer</PackageType>
+    <PackageId>PetBreedsMcp</PackageId>
+    <Authors>Olga Antonikova</Authors>
+    <Description>An MCP server that gives Claude and other clients a curated, sourced list of dog and cat breeds: search, filter and compare.</Description>
+    <PackageTags>mcp;mcp-server;claude;dogs;cats;breeds</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The code is MIT, the figures of the bundled list are CC BY 4.0 (D-008). -->
+    <PackageLicenseExpression>MIT AND CC-BY-4.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/OlgaAntonikova/pet-breeds-mcp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/OlgaAntonikova/pet-breeds-mcp</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
@@ -14,7 +37,12 @@
 
   <ItemGroup>
     <!-- The bundled list lies beside the program (SPEC B4). -->
-    <Content Include="..\..\data\breeds.json" Link="data\breeds.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\data\breeds.json" Link="data\breeds.json" CopyToOutputDirectory="PreserveNewest" Pack="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="PACKAGE.md" Pack="true" PackagePath="README.md" />
+    <None Include=".mcp\server.json" Pack="true" PackagePath="/.mcp/" />
   </ItemGroup>
 
   <ItemGroup>
