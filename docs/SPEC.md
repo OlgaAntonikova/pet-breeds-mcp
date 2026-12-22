@@ -395,6 +395,8 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 
 - What: the server in Claude Desktop and Claude Code. Half a day, and the owner's time for the
   questions.
+- Closed 2026-12-22: the owner asked the ten questions and reported that all passed. The server was
+  not tried in Claude Desktop by the implementer; its set-up follows the documentation.
 - Deliverables: a README with set-up for both clients, the attribution and the limitations; ten
   questions with the expected tool and answer. Among them: small short-haired dogs that live longer
   than 14 years; the Beagle against the Dachshund, whose `long` coat must not be told as long hair;
