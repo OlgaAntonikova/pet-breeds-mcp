@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.OlgaAntonikova/pet-breeds-mcp",
+  "description": "A curated, sourced list of dog and cat breeds: search, filter and compare.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "nuget",
+      "registryBaseUrl": "https://api.nuget.org",
+      "identifier": "PetBreedsMcp",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" },
+      "packageArguments": [],
+      "environmentVariables": []
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/OlgaAntonikova/pet-breeds-mcp",
+    "source": "github"
+  }
+}

@@ -30,3 +30,10 @@ jobs:
         run: dotnet build --nologo --no-restore
       - name: Test
         run: dotnet test --no-build
+      - name: Package
+        # A published version cannot be replaced: it must not name the folder it was built in.
+        run: |
+          dotnet pack src/PetBreedsMcp --nologo -o package
+          unzip -q package/PetBreedsMcp.*.nupkg -d package/content
+          test -f package/content/tools/net10.0/any/PetBreedsMcp.dll
+          if grep -rlF "$GITHUB_WORKSPACE" package/content; then exit 1; fi
