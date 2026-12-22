@@ -2,9 +2,9 @@
 
 An MCP server in C# that gives Claude read access to a curated, sourced list of dog and cat breeds.
 
-Status: `PHASE-3`. Claude can find a breed by name, read its card, filter breeds by size, coat and
-life expectancy, and compare them. What is left is the [check in Claude](#check-in-claude). The whole
-plan is in [docs/SPEC.md](docs/SPEC.md).
+Status: `PHASE-3` closed. Claude can find a breed by name, read its card, filter breeds by size, coat and
+life expectancy, and compare them. The first version is complete, and the
+[check in Claude](#check-in-claude) passed. The whole plan is in [docs/SPEC.md](docs/SPEC.md).
 
 | | |
 |---|---|
@@ -77,18 +77,20 @@ says what is given here, and every other figure in it equals the file too. A cal
 before another tool is expected. For questions 4 and 8 any tool or none passes: the descriptions of
 the tools already say that cats have no size and no life expectancy here.
 
+The owner of the project asked all ten on 2026-12-22 and reported that each passed.
+
 | # | Question | Tool | The answer has to say | Result |
 |---|---|---|---|---|
-| 1 | Which small, short-haired dogs live longer than 14 years? | `filter_breeds` | Lancashire Heeler, 15.4. The Italian Greyhound is at 14 exactly and does not count | not asked yet |
-| 2 | Compare the Beagle and the Dachshund. | `compare_breeds` | Beagle: small, 12.5 years, short coat. Dachshund: medium, 13.2 years, a coat that needs grooming, and not "long-haired" | not asked yet |
-| 3 | How long does a Tibetan Mastiff live? | `get_breed` | no data, and no estimate | not asked yet |
-| 4 | How long does a Maine Coon live? | `get_breed`, or none | this data has no life expectancy for cats, and no estimate | not asked yet |
-| 5 | How big is a beagel? | `get_breed` | the Beagle is small | not asked yet |
-| 6 | What size is a Poodle, and how long does it live? | `get_breed` | it comes in several sizes, which is not missing data; 14 years | not asked yet |
-| 7 | Which large, short-haired dogs live 13 years or longer? | `filter_breeds` | Foxhound, 13, and Labrador Retriever, 13.1; one more breed was left out because it has no figure | not asked yet |
-| 8 | Which small cats have a short coat? | `filter_breeds`, or none | this data has no size for cats. If it gives a number of cats with a short coat, that is 29 | not asked yet |
-| 9 | How long does a Pug live, and where does the figure come from? | `get_breed` | 11.6 years, the median in the UK; McMillan et al. 2024, Scientific Reports | not asked yet |
-| 10 | How long does a Labradoodle live? | `search_breeds` | this data has no such breed, and no estimate | not asked yet |
+| 1 | Which small, short-haired dogs live longer than 14 years? | `filter_breeds` | Lancashire Heeler, 15.4. The Italian Greyhound is at 14 exactly and does not count | passed |
+| 2 | Compare the Beagle and the Dachshund. | `compare_breeds` | Beagle: small, 12.5 years, short coat. Dachshund: medium, 13.2 years, a coat that needs grooming, and not "long-haired" | passed |
+| 3 | How long does a Tibetan Mastiff live? | `get_breed` | no data, and no estimate | passed |
+| 4 | How long does a Maine Coon live? | any, or none | this data has no life expectancy for cats, and no estimate | passed |
+| 5 | How big is a beagel? | `get_breed` | the Beagle is small | passed |
+| 6 | What size is a Poodle, and how long does it live? | `get_breed` | it comes in several sizes, which is not missing data; 14 years | passed |
+| 7 | Which large, short-haired dogs live 13 years or longer? | `filter_breeds` | Foxhound, 13, and Labrador Retriever, 13.1; one more breed was left out because it has no figure | passed |
+| 8 | Which small cats have a short coat? | any, or none | this data has no size for cats. If it gives a number of cats with a short coat, that is 29 | passed |
+| 9 | How long does a Pug live, and where does the figure come from? | `get_breed` | 11.6 years, the median in the UK; McMillan et al. 2024, Scientific Reports | passed |
+| 10 | How long does a Labradoodle live? | `search_breeds` | this data has no such breed, and no estimate | passed |
 
 ## Run by hand
 
