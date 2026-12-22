@@ -28,28 +28,29 @@ internal static partial class ToolCalls
     {
         using var scope = RequestScope(logger, request);
         var started = Stopwatch.GetTimestamp();
-        var refusal = ArgumentCheck.Problem(tool.InputSchema, arguments);
-        if (refusal is null)
+        string? refusal;
+        try
         {
-            try
+            refusal = ArgumentCheck.Problem(tool.InputSchema, arguments);
+            if (refusal is null)
             {
                 var result = await call();
                 var duration = Stopwatch.GetElapsedTime(started);
                 LogAnswered(logger, tool.Name, duration.TotalMilliseconds);
                 return result;
             }
-            catch (McpException refused) when (refused is not McpProtocolException)
-            {
-                refusal = refused.Message;
-            }
+        }
+        catch (McpException refused) when (refused is not McpProtocolException)
+        {
+            refusal = refused.Message;
+        }
 #pragma warning disable CA1031 // The boundary of a tool call: whatever a tool throws is logged here once (REL-ERR-1).
-            catch (Exception failure) when (failure is not (OperationCanceledException or McpProtocolException))
+        catch (Exception failure) when (failure is not (OperationCanceledException or McpProtocolException))
 #pragma warning restore CA1031
-            {
-                var duration = Stopwatch.GetElapsedTime(started);
-                LogFailed(logger, tool.Name, duration.TotalMilliseconds, failure);
-                return Error("The server failed to answer. This is a fault of the server and not of the input.");
-            }
+        {
+            var duration = Stopwatch.GetElapsedTime(started);
+            LogFailed(logger, tool.Name, duration.TotalMilliseconds, failure);
+            return Error("The server failed to answer. This is a fault of the server and not of the input.");
         }
 
         // The reason is not logged, since it may repeat what the caller wrote; the caller has it.

@@ -1,4 +1,5 @@
 using PetBreedsMcp.Data;
+using PetBreedsMcp.Search;
 
 namespace PetBreedsMcp.Tools;
 
@@ -15,5 +16,12 @@ internal sealed record SearchResult(IReadOnlyList<FoundBreed> Breeds, int TotalM
 /// </summary>
 internal sealed record BreedResult(Breed Breed, string Meaning, IReadOnlyList<Source> Sources)
 {
-    public static BreedResult Of(Breed breed) => new(breed, breed is Dog ? Meanings.OfDogs : Meanings.OfCats, Data.Sources.Of(breed));
+    public static BreedResult Of(Breed breed) => new(breed, Meanings.Of([breed]), Data.Sources.Of([breed]));
 }
+
+/// <summary>The breeds that meet the conditions, all of them, by name.</summary>
+internal sealed record FilterResult(
+    IReadOnlyList<Breed> Breeds, int TotalMatches, MissingData ExcludedForMissingData, string Meaning, IReadOnlyList<Source> Sources);
+
+/// <summary>The breeds in the order asked.</summary>
+internal sealed record ComparisonResult(IReadOnlyList<Breed> Breeds, string Meaning, IReadOnlyList<Source> Sources);

@@ -43,5 +43,7 @@ internal static class Sources
 
     public static IReadOnlyList<Source> OfCats { get; } = [CatBreeds, Coats];
 
-    public static IReadOnlyList<Source> Of(Breed breed) => breed is Dog ? OfDogs : OfCats;
+    /// <summary>Each source once, however many breeds need it.</summary>
+    public static IReadOnlyList<Source> Of(IReadOnlyCollection<Breed> breeds) =>
+        [.. breeds.SelectMany(breed => breed is Dog ? OfDogs : OfCats).Distinct()];
 }

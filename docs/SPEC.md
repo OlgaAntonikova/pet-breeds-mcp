@@ -104,8 +104,8 @@ an output schema, and the same JSON as text for clients that read only text.
 |---|---|---|
 | `search_breeds` | `query` (1 to 100 characters); `species`: `dog`, `cat` or `any` (default) | up to 10 breeds: id, name, species; `totalMatches` |
 | `get_breed` | `id` | the breed with all its fields, what they mean, and its sources |
-| `filter_breeds` | `species`: `dog` or `cat` (required); optional `size`, `coat`, `minLifeExpectancyYears`, `maxLifeExpectancyYears` | the breeds that meet every condition, by name, with all their fields; `totalMatches`; `excludedForMissingData`; sources |
-| `compare_breeds` | `ids`: 2 to 5 different ids | the breeds in the order asked, with their sources; dogs and cats may be mixed |
+| `filter_breeds` | `species`: `dog` or `cat` (required); optional `size`, `coat`, `minLifeExpectancyYears`, `maxLifeExpectancyYears` | the breeds that meet every condition, by name, with all their fields; `totalMatches`; `excludedForMissingData`; what the fields mean; sources |
+| `compare_breeds` | `ids`: 2 to 5 different ids | the breeds in the order asked, with all their fields, what they mean, and their sources; dogs and cats may be mixed |
 
 ### A7.1 Search
 
@@ -172,7 +172,9 @@ instructions and no breed data, so it cannot carry a figure past the tools.
 | `choose_breed` | `species`; `wishes`, in the person's own words | turn the wishes into conditions, call `filter_breeds`, say which wishes the data cannot answer and how many breeds were left out for missing data, name the sources |
 | `compare_breeds_report` | `breeds`, names separated by commas | find each id with `search_breeds`, call `compare_breeds`, show a table with "no data" for `null`, name the sources |
 
-Arguments are limited to 500 characters and are put into the text as marked quotations.
+Arguments are limited to 500 characters and are put into the text as quotations on one line, with
+quotation marks and line breaks escaped, so that nothing in them reads as a step of the prompt. A
+wrong argument is a protocol error that names it: a prompt has no other way to answer.
 
 ## A8. Honest limitations of v1
 
@@ -186,6 +188,7 @@ Arguments are limited to 500 characters and are put into the text as marked quot
 | L-6 | The bundled list is a copy and does not follow PetsCare by itself | low | `--data` points to another file; B4 describes the update |
 | L-7 | The server cannot force the model to repeat a figure or a source faithfully | medium | instructions, sources in every result, the check of `PHASE-3` |
 | L-8 | A line from the client that is not a valid JSON-RPC message leaves no line in the log, and gets no answer unless its id can be read (`D-004`) | low | Claude and other clients built on an SDK send valid JSON; the MCP Inspector shows the traffic |
+| L-9 | A broken Unicode escape in an argument of a tool or a prompt, or `arguments` that are no object, get the general error of the SDK, which does not name the parameter, and a log line without the request id | low | the SDK fails before any code of the server runs; clients built on an SDK do not send such text |
 
 ---
 
@@ -284,7 +287,7 @@ they check input, call plain classes and shape the result.
 |---|---|
 | `OPS-LOG-1`, `OPS-LOG-2`, `OPS-LOG-3`, `OPS-LOG-4`, `OPS-LOG-5` | yes |
 | `REL-ERR-1`, `REL-RES-1` | yes |
-| `REL-PERF-2` | yes: limits on query length, ids and file size |
+| `REL-PERF-2` | yes: limits on the length of a query and of a prompt argument, on the number of ids, on what an error repeats, and on the file size |
 | `REL-CONC-1` | the data does not change after loading, so concurrent calls share nothing mutable |
 | `REL-TIMEOUT-1`, `REL-RETRY-1`, `REL-PERF-1` | no: no remote calls; tests that start the process do set a timeout |
 | `REL-TXN-1`, `REL-IDEM-1` | no: nothing is written |
@@ -368,6 +371,8 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 ### PHASE-1 - The data, one breed, search
 
 - What: loading with every check, `get_breed`, `search_breeds`, the resources. Half a day.
+- Closed 2026-12-22: 197 tests, CI green, merged as
+  <https://github.com/OlgaAntonikova/pet-breeds-mcp/pull/1>, accepted by the owner.
 - Deliverables: `data/breeds.json`; the loader; the sources; the search; two tools; three
   resources and the template; tests for `INV-2`, `INV-3`, `INV-4`, `INV-5` and `INV-8`, and the test
   of `INV-1` for a start that fails.

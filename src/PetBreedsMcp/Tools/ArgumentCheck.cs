@@ -9,6 +9,8 @@ namespace PetBreedsMcp.Tools;
 /// </summary>
 internal static class ArgumentCheck
 {
+    private const int MaxRepeatedLength = 100;
+
     /// <summary>What is wrong, in a sentence that lets the caller put it right; null when nothing is.</summary>
     public static string? Problem(JsonElement schema, IEnumerable<KeyValuePair<string, JsonElement>>? arguments)
     {
@@ -17,7 +19,7 @@ internal static class ArgumentCheck
 
         if (given.Keys.FirstOrDefault(name => !parameters.ContainsKey(name)) is { } unknown)
         {
-            return $"There is no parameter '{unknown}'. The parameters are: {string.Join(", ", parameters.Keys)}.";
+            return $"There is no parameter '{Repeated(unknown)}'. The parameters are: {string.Join(", ", parameters.Keys)}.";
         }
 
         if (schema.TryGetProperty("required", out var required)
@@ -30,20 +32,31 @@ internal static class ArgumentCheck
             .FirstOrDefault(problem => problem is not null);
     }
 
+    /// <summary>What the caller wrote, for a message: a long text is cut, so that an error stays small (REL-PERF-2).</summary>
+    public static string Repeated(string text) => text.Length <= MaxRepeatedLength ? text : string.Concat(text.AsSpan(0, MaxRepeatedLength), "...");
+
     private static string? ValueProblem(string name, JsonElement parameter, JsonElement value)
     {
-        var type = parameter.GetProperty("type").GetString();
-        if (type != TypeOf(value))
+        // A parameter that may be left out has two types, and null is the same as leaving it out.
+        var declared = parameter.GetProperty("type");
+        var types = declared.ValueKind == JsonValueKind.Array ? declared.EnumerateArray().Select(type => type.GetString()!).ToList() : [declared.GetString()!];
+        if (!types.Contains(TypeOf(value), StringComparer.Ordinal))
         {
-            return $"{name} has to be a {type}.";
+            var type = types.First(type => type != "null");
+            return $"{name} has to be a {(type == "array" ? "list" : type)}.";
         }
 
-        if (value.ValueKind != JsonValueKind.String)
+        return value.ValueKind switch
         {
-            return null;
-        }
+            JsonValueKind.String => TextProblem(name, parameter, value.GetString()!),
+            JsonValueKind.Number => NumberProblem(name, parameter, value),
+            JsonValueKind.Array => ListProblem(name, parameter, value),
+            _ => null,
+        };
+    }
 
-        var text = value.GetString()!;
+    private static string? TextProblem(string name, JsonElement parameter, string text)
+    {
         if (parameter.TryGetProperty("enum", out var allowed))
         {
             var values = allowed.EnumerateArray().Select(item => item.GetString()).ToList();
@@ -53,6 +66,30 @@ internal static class ArgumentCheck
         return parameter.TryGetProperty("maxLength", out var longest) && text.EnumerateRunes().Count() > longest.GetInt32()
             ? $"{name} may have at most {longest.GetInt32()} characters."
             : null;
+    }
+
+    private static string? NumberProblem(string name, JsonElement parameter, JsonElement value)
+    {
+        if (!parameter.TryGetProperty("minimum", out var least) || !parameter.TryGetProperty("maximum", out var most))
+        {
+            return null;
+        }
+
+        return value.TryGetDecimal(out var number) && number >= least.GetDecimal() && number <= most.GetDecimal()
+            ? null
+            : $"{name} has to be from {least} to {most}.";
+    }
+
+    private static string? ListProblem(string name, JsonElement parameter, JsonElement value)
+    {
+        if (parameter.TryGetProperty("minItems", out var fewest) && parameter.TryGetProperty("maxItems", out var most)
+            && (value.GetArrayLength() < fewest.GetInt32() || value.GetArrayLength() > most.GetInt32()))
+        {
+            return $"{name} has to hold {fewest} to {most} values.";
+        }
+
+        var item = parameter.GetProperty("items");
+        return value.EnumerateArray().Select(entry => ValueProblem($"Every value of {name}", item, entry)).FirstOrDefault(problem => problem is not null);
     }
 
     private static string TypeOf(JsonElement value) => value.ValueKind switch
