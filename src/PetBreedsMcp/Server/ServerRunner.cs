@@ -16,6 +16,14 @@ internal static partial class ServerRunner
             await run();
             return Success;
         }
+        catch (StartupException refusal)
+        {
+            // Its message is all there is to know; a stack would hide it. It may quote the file, so a
+            // line break in it must not begin a line of the log.
+            var reason = refusal.Message.ReplaceLineEndings(" ");
+            LogCannotStart(logger, reason);
+            return Failure;
+        }
 #pragma warning disable CA1031 // The entry point is the one place that catches everything (REL-ERR-1).
         catch (Exception failure)
 #pragma warning restore CA1031
@@ -24,6 +32,9 @@ internal static partial class ServerRunner
             return Failure;
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Critical, Message = "The server cannot start. {Reason}")]
+    private static partial void LogCannotStart(ILogger logger, string reason);
 
     [LoggerMessage(Level = LogLevel.Critical, Message = "The server stopped because of an unexpected failure")]
     private static partial void LogStopped(ILogger logger, Exception failure);

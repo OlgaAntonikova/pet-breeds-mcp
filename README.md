@@ -2,8 +2,13 @@
 
 An MCP server in C# that gives Claude read access to a curated, sourced list of dog and cat breeds.
 
-Status: `PHASE-0`. The server starts and tells a client its name; it has no tools yet. What it will
-do is in [docs/SPEC.md](docs/SPEC.md).
+Status: `PHASE-1`. Claude can look a breed up by name and read its card; filtering, comparison and
+prompts come next. The whole plan is in [docs/SPEC.md](docs/SPEC.md).
+
+| | |
+|---|---|
+| Tools | `search_breeds`, `get_breed` |
+| Resources | `breeds://dogs`, `breeds://cats`, `breeds://sources`, `breeds://breed/{id}` |
 
 ## Build and test
 
@@ -25,7 +30,20 @@ use the MCP Inspector (needs Node.js), after a build and from the root of the re
 npx @modelcontextprotocol/inspector dotnet src/PetBreedsMcp/bin/Debug/net10.0/PetBreedsMcp.dll
 ```
 
-The log goes to stderr, because stdout belongs to the protocol.
+The log goes to stderr, because stdout belongs to the protocol. While a client has the server open,
+its files are locked on Windows and a build fails: close the client first.
+
+The server reads its own copy of the breed list. `--data <path>` makes it read another file of the
+same form; a relative path is taken from the folder of the program.
+
+## Data
+
+The size and the life expectancy of dog breeds are taken from McMillan et al. 2024, *Longevity of
+companion dog breeds: those at risk from early death*, Scientific Reports 14:531,
+<https://doi.org/10.1038/s41598-023-50458-w>, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some breeds were renamed, and figures from
+fewer than 30 deaths are left out. The cat breeds are those [FIFe](https://fifeweb.org/cats/breeds/)
+recognises. The coats come from no publication.
 
 ## Known limitations
 
@@ -38,4 +56,4 @@ The log goes to stderr, because stdout belongs to the protocol.
 | L-5 | Names are English only |
 | L-6 | The bundled list is a copy and does not follow PetsCare by itself |
 | L-7 | The server cannot force the model to repeat a figure or a source faithfully |
-| L-8 | A line from the client that is not JSON is dropped without an answer and without a line in the log |
+| L-8 | A line from the client that is not a valid JSON-RPC message leaves no line in the log, and gets no answer unless its id can be read |
