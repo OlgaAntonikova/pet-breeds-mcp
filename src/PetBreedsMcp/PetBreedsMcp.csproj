@@ -13,6 +13,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The bundled list lies beside the program (SPEC B4). -->
+    <Content Include="..\..\data\breeds.json" Link="data\breeds.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="PetBreedsMcp.Tests" />
   </ItemGroup>
 

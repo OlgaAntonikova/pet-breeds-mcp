@@ -19,6 +19,12 @@ public sealed class ServerProcessTests
     private const string UnknownTool =
         """{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"no_such_tool","arguments":{"query":""" + "\"" + PersonsWords + "\"}}}";
 
+    private const string GoodCall =
+        """{"jsonrpc":"2.0","id":41,"method":"tools/call","params":{"name":"search_breeds","arguments":{"query":""" + "\"" + PersonsWords + "\"}}}";
+
+    private const string RefusedCall =
+        """{"jsonrpc":"2.0","id":42,"method":"tools/call","params":{"name":"search_breeds","arguments":{"query":"pug",""" + "\"" + PersonsWords + "\":1}}}";
+
     private const string NotJson = $"this is not a message: {PersonsWords}";
 
     [Fact]
@@ -96,12 +102,50 @@ public sealed class ServerProcessTests
     }
 
     [Fact]
+    public async Task Every_tool_call_is_logged_with_its_request_and_its_outcome()
+    {
+        var run = await ServerProcess.ExchangeAsync(
+            [Initialize, Initialized, GoodCall, RefusedCall], answers: 3, TestContext.Current.CancellationToken);
+
+        var lines = run.Errors.Split('\n');
+        lines.Single(line => line.Contains("request 41")).ShouldMatch(@"Z info: .* search_breeds answered in \d+\.\d ms");
+        lines.Single(line => line.Contains("request 42")).ShouldMatch(@"Z warn: .* search_breeds refused its input");
+    }
+
+    [Fact]
     public async Task OPS_LOG_3_the_words_of_the_person_do_not_reach_the_log()
     {
         var run = await ServerProcess.ExchangeAsync(
-            [Initialize, Initialized, NotJson, UnknownTool], answers: 2, TestContext.Current.CancellationToken);
+            [Initialize, Initialized, NotJson, UnknownTool, GoodCall, RefusedCall], answers: 4, TestContext.Current.CancellationToken);
 
-        run.Errors.ShouldNotBeEmpty();
+        // Both calls did arrive with the words, and the refusal repeats them to the caller.
+        run.Output.ShouldContain(line => line.Contains(PersonsWords));
+        run.Errors.ShouldContain("search_breeds");
         run.Errors.ShouldNotContain(PersonsWords);
     }
+
+    /// <summary>The SDK logs the message of a refused prompt, so no refusal may repeat an argument (D-007).</summary>
+    [Fact]
+    public async Task OPS_LOG_3_the_words_of_the_person_in_a_refused_prompt_do_not_reach_the_log()
+    {
+        string[] refused =
+        [
+            Prompt(51, "choose_breed", new { species = PersonsWords, wishes = PersonsWords }),
+            Prompt(52, "choose_breed", new { species = "dog", wishes = string.Concat(Enumerable.Repeat(PersonsWords, 100)) }),
+            Prompt(53, "choose_breed", new Dictionary<string, string> { ["species"] = "dog", ["wishes"] = "small", [PersonsWords] = "x" }),
+            Prompt(54, "choose_breed", new { species = "dog", wishes = new[] { PersonsWords } }),
+            Prompt(55, "choose_breed", new { wishes = PersonsWords }),
+            Prompt(56, "compare_breeds_report", new { breeds = string.Concat(Enumerable.Repeat(PersonsWords, 100)) }),
+        ];
+
+        var run = await ServerProcess.ExchangeAsync([Initialize, Initialized, .. refused], answers: 7, TestContext.Current.CancellationToken);
+
+        run.Output.Count(line => line.Contains("\"code\":-32602")).ShouldBe(refused.Length);
+        run.Errors.ShouldContain("choose_breed");
+        run.Errors.ShouldContain("compare_breeds_report");
+        run.Errors.ShouldNotContain(PersonsWords);
+    }
+
+    private static string Prompt(int id, string name, object arguments) =>
+        JsonSerializer.Serialize(new { jsonrpc = "2.0", id, method = "prompts/get", @params = new { name, arguments } });
 }

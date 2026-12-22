@@ -90,9 +90,9 @@ never credited to S1 or S2.
 
 | URI | Content (`application/json`) |
 |---|---|
-| `breeds://dogs` | every dog with all its fields, and the sources |
-| `breeds://cats` | every cat with all its fields, and the sources |
-| `breeds://breed/{id}` | a template: one breed with all its fields and its sources, as `get_breed` returns it |
+| `breeds://dogs` | every dog with all its fields, what they mean, and the sources |
+| `breeds://cats` | every cat with all its fields, what they mean, and the sources |
+| `breeds://breed/{id}` | a template: one breed with all its fields, what they mean and its sources, as `get_breed` returns it |
 | `breeds://sources` | the sources of A5 with the attribution text and the meanings of A4 |
 
 ## A7. Tools
@@ -103,9 +103,9 @@ an output schema, and the same JSON as text for clients that read only text.
 | Tool | Parameters | Returns |
 |---|---|---|
 | `search_breeds` | `query` (1 to 100 characters); `species`: `dog`, `cat` or `any` (default) | up to 10 breeds: id, name, species; `totalMatches` |
-| `get_breed` | `id` | the breed with all its fields and its sources |
-| `filter_breeds` | `species`: `dog` or `cat` (required); optional `size`, `coat`, `minLifeExpectancyYears`, `maxLifeExpectancyYears` | the breeds that meet every condition, by name, with all their fields; `totalMatches`; `excludedForMissingData`; sources |
-| `compare_breeds` | `ids`: 2 to 5 different ids | the breeds in the order asked, with their sources; dogs and cats may be mixed |
+| `get_breed` | `id` | the breed with all its fields, what they mean, and its sources |
+| `filter_breeds` | `species`: `dog` or `cat` (required); optional `size`, `coat`, `minLifeExpectancyYears`, `maxLifeExpectancyYears` | the breeds that meet every condition, by name, with all their fields; `totalMatches`; `excludedForMissingData`; what the fields mean; sources |
+| `compare_breeds` | `ids`: 2 to 5 different ids | the breeds in the order asked, with all their fields, what they mean, and their sources; dogs and cats may be mixed |
 
 ### A7.1 Search
 
@@ -146,6 +146,10 @@ A query that matches nothing returns an empty list, which is a result and not an
 
 ### A7.3 Errors
 
+Arguments are checked against the schema the tool declares before it runs: a missing one, a wrong
+type or value, and one the tool does not know. The last matters most: a misspelt condition that is
+passed over would give a wrong answer that looks right.
+
 An error a caller can correct is a tool result with `isError: true` and a sentence that names the
 parameter, what was wrong and what is allowed. An unknown id says to call `search_breeds`;
 `compare_breeds` names every unknown id at once. Messages never hold a path or a stack trace
@@ -155,7 +159,8 @@ parameter, what was wrong and what is allowed. An unknown id says to call `searc
 
 The descriptions are written for the model and are part of the product: what the tool does, when to
 call it and when to call another, and what `null` and `long` mean. The server's `instructions` say:
-take figures only from the tools, say "no data" for `null`, name the source.
+take figures only from the tools, say "no data" for a life expectancy of `null` and for a breed that
+is not found, name the source.
 
 ### A7.5 Prompts
 
@@ -167,7 +172,9 @@ instructions and no breed data, so it cannot carry a figure past the tools.
 | `choose_breed` | `species`; `wishes`, in the person's own words | turn the wishes into conditions, call `filter_breeds`, say which wishes the data cannot answer and how many breeds were left out for missing data, name the sources |
 | `compare_breeds_report` | `breeds`, names separated by commas | find each id with `search_breeds`, call `compare_breeds`, show a table with "no data" for `null`, name the sources |
 
-Arguments are limited to 500 characters and are put into the text as marked quotations.
+Arguments are limited to 500 characters and are put into the text as quotations on one line, with
+quotation marks and line breaks escaped, so that nothing in them reads as a step of the prompt. A
+wrong argument is a protocol error that names it: a prompt has no other way to answer.
 
 ## A8. Honest limitations of v1
 
@@ -180,7 +187,8 @@ Arguments are limited to 500 characters and are put into the text as marked quot
 | L-5 | Names are English only | low | Claude translates; `Q-3` |
 | L-6 | The bundled list is a copy and does not follow PetsCare by itself | low | `--data` points to another file; B4 describes the update |
 | L-7 | The server cannot force the model to repeat a figure or a source faithfully | medium | instructions, sources in every result, the check of `PHASE-3` |
-| L-8 | A line from the client that is not JSON is dropped without an answer and without a line in the log (`D-004`) | low | Claude and other clients built on an SDK send valid JSON; the MCP Inspector shows the traffic |
+| L-8 | A line from the client that is not a valid JSON-RPC message leaves no line in the log, and gets no answer unless its id can be read (`D-004`) | low | Claude and other clients built on an SDK send valid JSON; the MCP Inspector shows the traffic |
+| L-9 | A broken Unicode escape in an argument of a tool or a prompt, or `arguments` that are no object, get the general error of the SDK, which does not name the parameter, and a log line without the request id | low | the SDK fails before any code of the server runs; clients built on an SDK do not send such text |
 
 ---
 
@@ -257,9 +265,10 @@ they check input, call plain classes and shape the result.
   outcome, duration); `Warning` for refused input; `Error` for an unexpected failure, with its stack;
   `Critical` for a server that cannot start. The SDK logs from `Warning` up; `L-8` is what that
   leaves out.
-- **Correlation**: the request id of the MCP message on every line of a call.
+- **Correlation**: the request id of the MCP message on every line of a tool call.
 - **Redaction**: the server holds no secrets and no personal data. The query text is the person's
-  own words, so only its length is logged. The data path may hold a user name: the log says
+  own words, so it is not logged, and neither is the reason of a refusal, which
+  may repeat them. `D-005` names the one exception. The data path may hold a user name: the log says
   "bundled" or the file name, never the folder.
 - **Alerting**: the person at the computer is the only operator. A failed start is shown by the
   client as a server that failed; a failed call reaches the chat as an error result.
@@ -278,7 +287,7 @@ they check input, call plain classes and shape the result.
 |---|---|
 | `OPS-LOG-1`, `OPS-LOG-2`, `OPS-LOG-3`, `OPS-LOG-4`, `OPS-LOG-5` | yes |
 | `REL-ERR-1`, `REL-RES-1` | yes |
-| `REL-PERF-2` | yes: limits on query length, ids and file size |
+| `REL-PERF-2` | yes: limits on the length of a query and of a prompt argument, on the number of ids, on what an error repeats, and on the file size |
 | `REL-CONC-1` | the data does not change after loading, so concurrent calls share nothing mutable |
 | `REL-TIMEOUT-1`, `REL-RETRY-1`, `REL-PERF-1` | no: no remote calls; tests that start the process do set a timeout |
 | `REL-TXN-1`, `REL-IDEM-1` | no: nothing is written |
@@ -338,8 +347,8 @@ These have priority over everything else.
 
 - Conventional Commits, one logical change each. Before a phase: a short plan, then the owner's
   go-ahead.
-- The repository is local for now. Creating it on GitHub is the owner's decision (`Q-1`),
-  and pull requests and CI begin then.
+- The repository is <https://github.com/OlgaAntonikova/pet-breeds-mcp>, private until the owner
+  publishes it (`Q-1`).
 - The list of breeds is changed only in PetsCare, through its own accept step. The agent never edits
   `data/breeds.json` by hand.
 
@@ -353,6 +362,8 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 - Deliverables: the files of B3 without data, search, tools and resources; `.dev-factory.json`; the
   logger and the top-level handler of B5; tests for `INV-1` and `INV-10`; a CI workflow (build,
   test, format) if the repository is on GitHub by then.
+- Closed 2026-12-22: 27 tests, `spec-doctor` clean, the server connected in the MCP Inspector by the
+  owner. There was no CI yet; the workflow came with `PHASE-1`.
 - Gate: `dotnet build` and `dotnet test` end with exit code 0; `spec-doctor` reports no problem; a
   test starts the built program as a process and receives its name and version in answer to
   `initialize`; MCP Inspector, run by the owner, connects and shows the name.
@@ -360,6 +371,8 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 ### PHASE-1 - The data, one breed, search
 
 - What: loading with every check, `get_breed`, `search_breeds`, the resources. Half a day.
+- Closed 2026-12-22: 197 tests, CI green, merged as
+  <https://github.com/OlgaAntonikova/pet-breeds-mcp/pull/1>, accepted by the owner.
 - Deliverables: `data/breeds.json`; the loader; the sources; the search; two tools; three
   resources and the template; tests for `INV-2`, `INV-3`, `INV-4`, `INV-5` and `INV-8`, and the test
   of `INV-1` for a start that fails.
@@ -370,6 +383,8 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 ### PHASE-2 - Filter and comparison (key milestone)
 
 - What: `filter_breeds`, `compare_breeds` and the two prompts. Half a day.
+- Closed 2026-12-22: 253 tests, 27 mutants killed, CI green, merged as
+  <https://github.com/OlgaAntonikova/pet-breeds-mcp/pull/2>, accepted by the owner.
 - Deliverables: two tools; two prompts; tests for `INV-6`, `INV-7` and `INV-9`, with `INV-4`, `INV-5` and `INV-8`
   extended to the new tools; the mutation record of the guard tests.
 - Gate: small, short-coated dogs from 14.1 years give exactly the Lancashire Heeler (15.4); a
@@ -380,13 +395,15 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 
 - What: the server in Claude Desktop and Claude Code. Half a day, and the owner's time for the
   questions.
+- Closed 2026-12-22: the owner asked the ten questions and reported that all passed. The server was
+  not tried in Claude Desktop by the implementer; its set-up follows the documentation.
 - Deliverables: a README with set-up for both clients, the attribution and the limitations; ten
   questions with the expected tool and answer. Among them: small short-haired dogs that live longer
   than 14 years; the Beagle against the Dachshund, whose `long` coat must not be told as long hair;
   the life expectancy of the Tibetan Mastiff, which is "no data"; a cat's life expectancy; a
   misspelt name.
-- Gate: the owner asks the ten questions; for each, Claude calls the expected tool and every figure
-  in the answer equals the file. The result is recorded in the README.
+- Gate: the owner asks the ten questions; for each, Claude calls the tool the README expects and
+  every figure in the answer equals the file. The result is recorded in the README.
 
 ### Later
 
