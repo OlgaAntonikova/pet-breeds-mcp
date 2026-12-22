@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "build": ["dotnet", "build", "--nologo"],
+  "test": ["dotnet", "test", "--no-build"],
+  "packageManager": "dotnet",
+  "dependencyFiles": ["Directory.Packages.props"],
+  "sourceExtensions": [".cs", ".csproj", ".props", ".targets", ".slnx", ".json", ".editorconfig", ".yml"],
+  "notes": [
+    "Do NOT add --nologo to the test command: under Microsoft.Testing.Platform, which xunit.v3 runs on, it reports zero tests and exits 5.",
+    "The path of this repository holds a space: quote it everywhere (D-001).",
+    "Build and test commands confirmed by the owner on 2026-12-22."
+  ]
+}

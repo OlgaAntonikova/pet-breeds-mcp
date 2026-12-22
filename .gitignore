@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+
+# IDE and OS
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+Thumbs.db
+
+# Local to the machine: the review stamp, and the draft plan the owner wrote
+.claude/
+pet-breeds-mcp-plan.md

@@ -1,0 +1,2 @@
+# Text is stored and checked out with LF everywhere, so files hash the same on Windows and in CI.
+* text=auto eol=lf
