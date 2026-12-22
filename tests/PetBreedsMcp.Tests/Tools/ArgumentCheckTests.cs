@@ -67,6 +67,7 @@ public sealed class ArgumentCheckTests
     {
         Problem($$"""{"{{new string('x', 101)}}":1}""").ShouldNotBeNull().ShouldStartWith($"There is no parameter '{new string('x', 100)}...'.");
         ArgumentCheck.Repeated(new string('x', 100)).ShouldBe(new string('x', 100));
+        ArgumentCheck.Repeated(new string('x', 99) + "\ud83d\udc36y").ShouldBe(new string('x', 99) + "\ud83d\udc36...");
     }
 
     private static string? Problem(string arguments) =>

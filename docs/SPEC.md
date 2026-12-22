@@ -383,6 +383,8 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 ### PHASE-2 - Filter and comparison (key milestone)
 
 - What: `filter_breeds`, `compare_breeds` and the two prompts. Half a day.
+- Closed 2026-12-22: 253 tests, 27 mutants killed, CI green, merged as
+  <https://github.com/OlgaAntonikova/pet-breeds-mcp/pull/2>, accepted by the owner.
 - Deliverables: two tools; two prompts; tests for `INV-6`, `INV-7` and `INV-9`, with `INV-4`, `INV-5` and `INV-8`
   extended to the new tools; the mutation record of the guard tests.
 - Gate: small, short-coated dogs from 14.1 years give exactly the Lancashire Heeler (15.4); a
@@ -398,8 +400,8 @@ Estimates are the agent's work without the owner's reviews: about two days in al
   than 14 years; the Beagle against the Dachshund, whose `long` coat must not be told as long hair;
   the life expectancy of the Tibetan Mastiff, which is "no data"; a cat's life expectancy; a
   misspelt name.
-- Gate: the owner asks the ten questions; for each, Claude calls the expected tool and every figure
-  in the answer equals the file. The result is recorded in the README.
+- Gate: the owner asks the ten questions; for each, Claude calls the tool the README expects and
+  every figure in the answer equals the file. The result is recorded in the README.
 
 ### Later
 
