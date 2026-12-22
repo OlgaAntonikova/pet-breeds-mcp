@@ -33,7 +33,12 @@ internal static class ArgumentCheck
     }
 
     /// <summary>What the caller wrote, for a message: a long text is cut, so that an error stays small (REL-PERF-2).</summary>
-    public static string Repeated(string text) => text.Length <= MaxRepeatedLength ? text : string.Concat(text.AsSpan(0, MaxRepeatedLength), "...");
+    public static string Repeated(string text)
+    {
+        // By runes, so that the cut does not split a character in two.
+        var beginning = string.Concat(text.EnumerateRunes().Take(MaxRepeatedLength));
+        return beginning.Length < text.Length ? beginning + "..." : text;
+    }
 
     private static string? ValueProblem(string name, JsonElement parameter, JsonElement value)
     {
