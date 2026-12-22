@@ -2,7 +2,16 @@
 
 An MCP server in C# that gives Claude read access to a curated, sourced list of dog and cat breeds.
 
-Status: `PHASE-3` closed. Claude can find a breed by name, read its card, filter breeds by size, coat and
+![Claude answers a question about small, short-haired dogs with the filter_breeds tool](docs/images/claude-answer.png)
+
+<sub>A real question, tool call and answer from Claude Code, laid out for this page.</sub>
+
+```
+dotnet tool install --global PetBreedsMcp
+claude mcp add --scope user pet-breeds -- pet-breeds-mcp
+```
+
+Status: version 1.0.0. Claude can find a breed by name, read its card, filter breeds by size, coat and
 life expectancy, and compare them. The first version is complete, and the
 [check in Claude](#check-in-claude) passed. The whole plan is in [docs/SPEC.md](docs/SPEC.md).
 
@@ -25,20 +34,19 @@ dotnet test --no-build
 
 ## Use it in Claude
 
-Publish a copy for the clients, from the root of the repository. They then do not lock the files of
-the build:
+Install the server from [NuGet](https://www.nuget.org/packages/PetBreedsMcp). It needs the .NET 10
+SDK:
 
 ```
-dotnet publish src/PetBreedsMcp -c Release -o artifacts/server
+dotnet tool install --global PetBreedsMcp
 ```
 
-To update the copy, quit the clients first and run the command again. In both cases below, replace
-`C:/path to/PetBreedsMcp` with the folder of the repository. The path has to be absolute.
+To update it, quit the clients first and run `dotnet tool update --global PetBreedsMcp`.
 
 ### Claude Code
 
 ```
-claude mcp add --scope user pet-breeds -- dotnet "C:/path to/PetBreedsMcp/artifacts/server/PetBreedsMcp.dll"
+claude mcp add --scope user pet-breeds -- pet-breeds-mcp
 ```
 
 `claude mcp list` shows whether it is connected, `claude mcp remove pet-breeds` takes it out again.
@@ -60,15 +68,27 @@ file has `mcpServers` already, add only the inner entry:
 {
   "mcpServers": {
     "pet-breeds": {
-      "command": "dotnet",
-      "args": ["C:/path to/PetBreedsMcp/artifacts/server/PetBreedsMcp.dll"]
+      "command": "pet-breeds-mcp"
     }
   }
 }
 ```
 
-Quit Claude Desktop completely and start it again. On Windows the log of the server is
+If the app does not find the command, give its full path: it is in `.dotnet/tools` in your home
+folder. Quit Claude Desktop completely and start it again. On Windows the log of the server is
 `%APPDATA%\Claude\logs\mcp-server-pet-breeds.log`.
+
+### From the source
+
+To use your own build, publish a copy for the clients, so that they do not lock the files of the
+build:
+
+```
+dotnet publish src/PetBreedsMcp -c Release -o artifacts/server
+```
+
+The command of the server is then `dotnet` with one argument, the absolute path of
+`artifacts/server/PetBreedsMcp.dll`, in quotation marks if it holds a space.
 
 ### Check in Claude
 
