@@ -14,12 +14,12 @@ internal static class ServerProcess
     public static string Program { get; } = Path.Combine(AppContext.BaseDirectory, "PetBreedsMcp.dll");
 
     /// <summary>Sends the lines, waits for the given number of answers, closes the input and waits for the end.</summary>
-    public static async Task<ServerRun> ExchangeAsync(IEnumerable<string> lines, int answers, CancellationToken cancellation)
+    public static async Task<ServerRun> ExchangeAsync(IEnumerable<string> lines, int answers, CancellationToken cancellation, params string[] arguments)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
         timeout.CancelAfter(Limit);
 
-        using var process = Process.Start(new ProcessStartInfo("dotnet", [Program])
+        using var process = Process.Start(new ProcessStartInfo("dotnet", [Program, .. arguments])
         {
             RedirectStandardInput = true,
             RedirectStandardOutput = true,

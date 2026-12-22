@@ -1,0 +1,1411 @@
+{
+  "dogs": [
+    {
+      "id": "dog-affenpinscher",
+      "name": "Affenpinscher",
+      "size": "small",
+      "lifeExpectancyYears": 9.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-afghan-hound",
+      "name": "Afghan Hound",
+      "size": "large",
+      "lifeExpectancyYears": 11.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-airedale-terrier",
+      "name": "Airedale Terrier",
+      "size": "medium",
+      "lifeExpectancyYears": 12,
+      "coat": "long"
+    },
+    {
+      "id": "dog-akita",
+      "name": "Akita",
+      "size": "large",
+      "lifeExpectancyYears": 11.4,
+      "coat": "long"
+    },
+    {
+      "id": "dog-alaskan-malamute",
+      "name": "Alaskan Malamute",
+      "size": "large",
+      "lifeExpectancyYears": 11.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-american-cocker-spaniel",
+      "name": "American Cocker Spaniel",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-american-eskimo-dog",
+      "name": "American Eskimo Dog",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-american-staffordshire-terrier",
+      "name": "American Staffordshire Terrier",
+      "size": "medium",
+      "lifeExpectancyYears": 12.5,
+      "coat": "short"
+    },
+    {
+      "id": "dog-anatolian-shepherd",
+      "name": "Anatolian Shepherd",
+      "size": "large",
+      "lifeExpectancyYears": 10.1,
+      "coat": "short"
+    },
+    {
+      "id": "dog-australian-cattle-dog",
+      "name": "Australian Cattle Dog",
+      "size": "medium",
+      "lifeExpectancyYears": 14,
+      "coat": "short"
+    },
+    {
+      "id": "dog-australian-shepherd",
+      "name": "Australian Shepherd",
+      "size": "medium",
+      "lifeExpectancyYears": 13.7,
+      "coat": "long"
+    },
+    {
+      "id": "dog-basenji",
+      "name": "Basenji",
+      "size": "small",
+      "lifeExpectancyYears": 12.1,
+      "coat": "short"
+    },
+    {
+      "id": "dog-basset-hound",
+      "name": "Basset Hound",
+      "size": "medium",
+      "lifeExpectancyYears": 12.5,
+      "coat": "short"
+    },
+    {
+      "id": "dog-beagle",
+      "name": "Beagle",
+      "size": "small",
+      "lifeExpectancyYears": 12.5,
+      "coat": "short"
+    },
+    {
+      "id": "dog-bearded-collie",
+      "name": "Bearded Collie",
+      "size": "medium",
+      "lifeExpectancyYears": 13.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-bedlington-terrier",
+      "name": "Bedlington Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.7,
+      "coat": "long"
+    },
+    {
+      "id": "dog-belgian-malenois",
+      "name": "Belgian Malenois",
+      "size": "medium",
+      "lifeExpectancyYears": 12,
+      "coat": "short"
+    },
+    {
+      "id": "dog-belgian-tervuren",
+      "name": "Belgian Tervuren",
+      "size": "medium",
+      "lifeExpectancyYears": 13.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-bernese-mountain-dog",
+      "name": "Bernese Mountain Dog",
+      "size": "large",
+      "lifeExpectancyYears": 10.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-bichon-frise",
+      "name": "Bichon Frise",
+      "size": "small",
+      "lifeExpectancyYears": 12.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-black-russian-terrier",
+      "name": "Black Russian Terrier",
+      "size": "large",
+      "lifeExpectancyYears": 10.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-bloodhound",
+      "name": "Bloodhound",
+      "size": "large",
+      "lifeExpectancyYears": 9.3,
+      "coat": "short"
+    },
+    {
+      "id": "dog-bolognese",
+      "name": "Bolognese",
+      "size": "small",
+      "lifeExpectancyYears": 14.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-border-collie",
+      "name": "Border Collie",
+      "size": "medium",
+      "lifeExpectancyYears": 13.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-border-terrier",
+      "name": "Border Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 14.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-borzoi",
+      "name": "Borzoi",
+      "size": "large",
+      "lifeExpectancyYears": 12,
+      "coat": "long"
+    },
+    {
+      "id": "dog-bosnian-broken-haired-hound",
+      "name": "Bosnian Broken-haired Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-boston-terrier",
+      "name": "Boston Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 11.8,
+      "coat": "short"
+    },
+    {
+      "id": "dog-bouvier-des-flandres",
+      "name": "Bouvier des Flandres",
+      "size": "large",
+      "lifeExpectancyYears": 11.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-boxer",
+      "name": "Boxer",
+      "size": "large",
+      "lifeExpectancyYears": 11.3,
+      "coat": "short"
+    },
+    {
+      "id": "dog-bracco-italiano",
+      "name": "Bracco Italiano",
+      "size": "large",
+      "lifeExpectancyYears": null,
+      "coat": "short"
+    },
+    {
+      "id": "dog-briard",
+      "name": "Briard",
+      "size": "large",
+      "lifeExpectancyYears": 12.6,
+      "coat": "long"
+    },
+    {
+      "id": "dog-brittany",
+      "name": "Brittany",
+      "size": "medium",
+      "lifeExpectancyYears": 11.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-brussels-griffon",
+      "name": "Brussels Griffon",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-bull-terrier",
+      "name": "Bull Terrier",
+      "size": "medium",
+      "lifeExpectancyYears": 12,
+      "coat": "short"
+    },
+    {
+      "id": "dog-bulldog",
+      "name": "Bulldog",
+      "size": "medium",
+      "lifeExpectancyYears": 9.8,
+      "coat": "short"
+    },
+    {
+      "id": "dog-bullmastiff",
+      "name": "Bullmastiff",
+      "size": "large",
+      "lifeExpectancyYears": 10.2,
+      "coat": "short"
+    },
+    {
+      "id": "dog-cairn-terrier",
+      "name": "Cairn Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 14,
+      "coat": "long"
+    },
+    {
+      "id": "dog-canaan-dog",
+      "name": "Canaan Dog",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-cane-corso",
+      "name": "Cane Corso",
+      "size": "large",
+      "lifeExpectancyYears": 8.1,
+      "coat": "short"
+    },
+    {
+      "id": "dog-cardigan-welsh-corgi",
+      "name": "Cardigan Welsh Corgi",
+      "size": "small",
+      "lifeExpectancyYears": 13.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-caucasian-shepherd-dog",
+      "name": "Caucasian Shepherd Dog",
+      "size": "large",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-cavalier-king-charles-spaniel",
+      "name": "Cavalier King Charles Spaniel",
+      "size": "small",
+      "lifeExpectancyYears": 11.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-chesapeake-bay-retriever",
+      "name": "Chesapeake Bay Retriever",
+      "size": "large",
+      "lifeExpectancyYears": 11.6,
+      "coat": "short"
+    },
+    {
+      "id": "dog-chihuahua",
+      "name": "Chihuahua",
+      "size": "small",
+      "lifeExpectancyYears": 11.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-chinese-crested",
+      "name": "Chinese Crested",
+      "size": "small",
+      "lifeExpectancyYears": 13.4,
+      "coat": "long"
+    },
+    {
+      "id": "dog-chinese-shar-pei",
+      "name": "Chinese Shar Pei",
+      "size": "medium",
+      "lifeExpectancyYears": 10.6,
+      "coat": "short"
+    },
+    {
+      "id": "dog-chow-chow",
+      "name": "Chow Chow",
+      "size": "large",
+      "lifeExpectancyYears": 12.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-clumber-spaniel",
+      "name": "Clumber Spaniel",
+      "size": "large",
+      "lifeExpectancyYears": 12.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-collie",
+      "name": "Collie",
+      "size": "medium",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-coton-de-tulear",
+      "name": "Coton de Tulear",
+      "size": "small",
+      "lifeExpectancyYears": 14.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-croatian-shepherd-dog",
+      "name": "Croatian Shepherd Dog",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-curly-coated-retriever",
+      "name": "Curly Coated Retriever",
+      "size": "large",
+      "lifeExpectancyYears": 12.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-dachshund",
+      "name": "Dachshund",
+      "size": "medium",
+      "lifeExpectancyYears": 13.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-dalmatian",
+      "name": "Dalmatian",
+      "size": "medium",
+      "lifeExpectancyYears": 13.2,
+      "coat": "short"
+    },
+    {
+      "id": "dog-dandie-dinmont-terrier",
+      "name": "Dandie Dinmont Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 12.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-doberman-pinscher",
+      "name": "Doberman Pinscher",
+      "size": "medium",
+      "lifeExpectancyYears": 11.2,
+      "coat": "short"
+    },
+    {
+      "id": "dog-dogue-de-bordeaux",
+      "name": "Dogue de Bordeaux",
+      "size": "large",
+      "lifeExpectancyYears": 11.1,
+      "coat": "short"
+    },
+    {
+      "id": "dog-english-cocker-spaniel",
+      "name": "English Cocker Spaniel",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-english-setter",
+      "name": "English Setter",
+      "size": "large",
+      "lifeExpectancyYears": 13.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-english-springer-spaniel",
+      "name": "English Springer Spaniel",
+      "size": "medium",
+      "lifeExpectancyYears": 13.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-field-spaniel",
+      "name": "Field Spaniel",
+      "size": "medium",
+      "lifeExpectancyYears": 13.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-finnish-lapphund",
+      "name": "Finnish Lapphund",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-flat-coated-retriever",
+      "name": "Flat Coated Retriever",
+      "size": "large",
+      "lifeExpectancyYears": 11.7,
+      "coat": "long"
+    },
+    {
+      "id": "dog-foxhound",
+      "name": "Foxhound",
+      "size": "large",
+      "lifeExpectancyYears": 13,
+      "coat": "short"
+    },
+    {
+      "id": "dog-french-bulldog",
+      "name": "French Bulldog",
+      "size": "small",
+      "lifeExpectancyYears": 9.8,
+      "coat": "short"
+    },
+    {
+      "id": "dog-german-shepherd-dog",
+      "name": "German Shepherd Dog",
+      "size": "large",
+      "lifeExpectancyYears": 11.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-german-shorthaired-pointer",
+      "name": "German Shorthaired Pointer",
+      "size": "medium",
+      "lifeExpectancyYears": 13.4,
+      "coat": "short"
+    },
+    {
+      "id": "dog-german-spitz-mittel",
+      "name": "German Spitz Mittel",
+      "size": "medium",
+      "lifeExpectancyYears": 14,
+      "coat": "long"
+    },
+    {
+      "id": "dog-german-wirehaired-pointer",
+      "name": "German Wirehaired Pointer",
+      "size": "large",
+      "lifeExpectancyYears": 13,
+      "coat": "long"
+    },
+    {
+      "id": "dog-giant-schnauzer",
+      "name": "Giant Schnauzer",
+      "size": "large",
+      "lifeExpectancyYears": 12.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-glen-of-imaal-terrier",
+      "name": "Glen of Imaal Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 12.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-golden-retriever",
+      "name": "Golden Retriever",
+      "size": "large",
+      "lifeExpectancyYears": 13.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-gordon-setter",
+      "name": "Gordon Setter",
+      "size": "large",
+      "lifeExpectancyYears": 12.4,
+      "coat": "long"
+    },
+    {
+      "id": "dog-great-dane",
+      "name": "Great Dane",
+      "size": "large",
+      "lifeExpectancyYears": 10.6,
+      "coat": "short"
+    },
+    {
+      "id": "dog-great-pyrenees",
+      "name": "Great Pyrenees",
+      "size": "large",
+      "lifeExpectancyYears": 10.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-greyhound",
+      "name": "Greyhound",
+      "size": "large",
+      "lifeExpectancyYears": 11.5,
+      "coat": "short"
+    },
+    {
+      "id": "dog-havanese",
+      "name": "Havanese",
+      "size": "small",
+      "lifeExpectancyYears": 14.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-irish-setter",
+      "name": "Irish Setter",
+      "size": "large",
+      "lifeExpectancyYears": 12.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-irish-terrier",
+      "name": "Irish Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-irish-water-spaniel",
+      "name": "Irish Water Spaniel",
+      "size": "medium",
+      "lifeExpectancyYears": 10.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-irish-wolfhound",
+      "name": "Irish Wolfhound",
+      "size": "large",
+      "lifeExpectancyYears": 9.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-istrian-short-haired-hound",
+      "name": "Istrian Short-haired Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "short"
+    },
+    {
+      "id": "dog-istrian-wire-haired-hound",
+      "name": "Istrian Wire-haired Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-italian-greyhound",
+      "name": "Italian Greyhound",
+      "size": "small",
+      "lifeExpectancyYears": 14,
+      "coat": "short"
+    },
+    {
+      "id": "dog-jack-russell-terrier",
+      "name": "Jack Russell Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-japanese-chin",
+      "name": "Japanese Chin",
+      "size": "small",
+      "lifeExpectancyYears": 12.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-japanese-spitz",
+      "name": "Japanese Spitz",
+      "size": "small",
+      "lifeExpectancyYears": 13,
+      "coat": "long"
+    },
+    {
+      "id": "dog-keeshond",
+      "name": "Keeshond",
+      "size": "medium",
+      "lifeExpectancyYears": 12.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-kelpie",
+      "name": "Kelpie",
+      "size": "medium",
+      "lifeExpectancyYears": 12,
+      "coat": "short"
+    },
+    {
+      "id": "dog-kerry-blue-terrier",
+      "name": "Kerry Blue Terrier",
+      "size": "medium",
+      "lifeExpectancyYears": 12.4,
+      "coat": "long"
+    },
+    {
+      "id": "dog-labrador-retriever",
+      "name": "Labrador Retriever",
+      "size": "large",
+      "lifeExpectancyYears": 13.1,
+      "coat": "short"
+    },
+    {
+      "id": "dog-lakeland-terrier",
+      "name": "Lakeland Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 14.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-lancashire-heeler",
+      "name": "Lancashire Heeler",
+      "size": "small",
+      "lifeExpectancyYears": 15.4,
+      "coat": "short"
+    },
+    {
+      "id": "dog-large-munsterlander",
+      "name": "Large Munsterlander",
+      "size": "large",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-leonberger",
+      "name": "Leonberger",
+      "size": "large",
+      "lifeExpectancyYears": 10,
+      "coat": "long"
+    },
+    {
+      "id": "dog-lhasa-apso",
+      "name": "Lhasa Apso",
+      "size": "small",
+      "lifeExpectancyYears": 14,
+      "coat": "long"
+    },
+    {
+      "id": "dog-lowchen",
+      "name": "Lowchen",
+      "size": "small",
+      "lifeExpectancyYears": 13.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-maltese",
+      "name": "Maltese",
+      "size": "small",
+      "lifeExpectancyYears": 13.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-mastiff",
+      "name": "Mastiff",
+      "size": "large",
+      "lifeExpectancyYears": 9,
+      "coat": "short"
+    },
+    {
+      "id": "dog-miniature-bull-terrier",
+      "name": "Miniature Bull Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 12.2,
+      "coat": "short"
+    },
+    {
+      "id": "dog-miniature-dachshund",
+      "name": "Miniature Dachshund",
+      "size": "small",
+      "lifeExpectancyYears": 14,
+      "coat": "long"
+    },
+    {
+      "id": "dog-miniature-pinscher",
+      "name": "Miniature Pinscher",
+      "size": "small",
+      "lifeExpectancyYears": 13.7,
+      "coat": "short"
+    },
+    {
+      "id": "dog-miniature-schnauzer",
+      "name": "Miniature Schnauzer",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-montenegrin-mountain-hound",
+      "name": "Montenegrin Mountain Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "short"
+    },
+    {
+      "id": "dog-neapolitan-mastiff",
+      "name": "Neapolitan Mastiff",
+      "size": "large",
+      "lifeExpectancyYears": 9.3,
+      "coat": "short"
+    },
+    {
+      "id": "dog-newfoundland",
+      "name": "Newfoundland",
+      "size": "large",
+      "lifeExpectancyYears": 11,
+      "coat": "long"
+    },
+    {
+      "id": "dog-norfolk-terrier",
+      "name": "Norfolk Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-norwegian-elkhound",
+      "name": "Norwegian Elkhound",
+      "size": "medium",
+      "lifeExpectancyYears": 12.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-norwich-terrier",
+      "name": "Norwich Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 14,
+      "coat": "long"
+    },
+    {
+      "id": "dog-nova-scotia-duck-tolling-retriever",
+      "name": "Nova Scotia Duck Tolling Retriever",
+      "size": "medium",
+      "lifeExpectancyYears": 13.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-old-english-sheepdog",
+      "name": "Old English Sheepdog",
+      "size": "large",
+      "lifeExpectancyYears": 12.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-papillon",
+      "name": "Papillon",
+      "size": "small",
+      "lifeExpectancyYears": 14.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-parson-russell-terrier",
+      "name": "Parson Russell Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-pekingese",
+      "name": "Pekingese",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-pembroke-welsh-corgi",
+      "name": "Pembroke Welsh Corgi",
+      "size": "small",
+      "lifeExpectancyYears": 13.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-petite-basset-griffon-vendeen",
+      "name": "Petite Basset Griffon Vendeen",
+      "size": "medium",
+      "lifeExpectancyYears": 13.7,
+      "coat": "long"
+    },
+    {
+      "id": "dog-pharaoh-hound",
+      "name": "Pharaoh Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "short"
+    },
+    {
+      "id": "dog-polish-lowland-sheepdog",
+      "name": "Polish Lowland Sheepdog",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-pomeranian",
+      "name": "Pomeranian",
+      "size": "small",
+      "lifeExpectancyYears": 12.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-poodle",
+      "name": "Poodle",
+      "size": null,
+      "lifeExpectancyYears": 14,
+      "coat": "long"
+    },
+    {
+      "id": "dog-portuguese-water-dog",
+      "name": "Portuguese Water Dog",
+      "size": "medium",
+      "lifeExpectancyYears": 13,
+      "coat": "long"
+    },
+    {
+      "id": "dog-posavac-hound",
+      "name": "Posavac Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "short"
+    },
+    {
+      "id": "dog-presa-canario",
+      "name": "Presa Canario",
+      "size": "large",
+      "lifeExpectancyYears": 7.7,
+      "coat": "short"
+    },
+    {
+      "id": "dog-pug",
+      "name": "Pug",
+      "size": "small",
+      "lifeExpectancyYears": 11.6,
+      "coat": "short"
+    },
+    {
+      "id": "dog-puli",
+      "name": "Puli",
+      "size": "medium",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-rhodesian-ridgeback",
+      "name": "Rhodesian Ridgeback",
+      "size": "large",
+      "lifeExpectancyYears": 12,
+      "coat": "short"
+    },
+    {
+      "id": "dog-rottweiler",
+      "name": "Rottweiler",
+      "size": "large",
+      "lifeExpectancyYears": 10.6,
+      "coat": "short"
+    },
+    {
+      "id": "dog-saluki",
+      "name": "Saluki",
+      "size": "medium",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-samoyed",
+      "name": "Samoyed",
+      "size": "medium",
+      "lifeExpectancyYears": 13.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-sarplaninac",
+      "name": "Šarplaninac (Yugoslavian Shepherd Dog)",
+      "size": "large",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-schipperke",
+      "name": "Schipperke",
+      "size": "small",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-scottish-deerhound",
+      "name": "Scottish Deerhound",
+      "size": "large",
+      "lifeExpectancyYears": 10.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-scottish-terrier",
+      "name": "Scottish Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 12.7,
+      "coat": "long"
+    },
+    {
+      "id": "dog-sealyham-terrier",
+      "name": "Sealyham Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.1,
+      "coat": "long"
+    },
+    {
+      "id": "dog-serbian-hound",
+      "name": "Serbian Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "short"
+    },
+    {
+      "id": "dog-serbian-tricolour-hound",
+      "name": "Serbian Tricolour Hound",
+      "size": "medium",
+      "lifeExpectancyYears": null,
+      "coat": "short"
+    },
+    {
+      "id": "dog-shetland-sheepdog",
+      "name": "Shetland Sheepdog",
+      "size": "small",
+      "lifeExpectancyYears": 13.4,
+      "coat": "long"
+    },
+    {
+      "id": "dog-shiba-inu",
+      "name": "Shiba Inu",
+      "size": "small",
+      "lifeExpectancyYears": 14.6,
+      "coat": "long"
+    },
+    {
+      "id": "dog-shih-tzu",
+      "name": "Shih Tzu",
+      "size": "small",
+      "lifeExpectancyYears": 12.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-siberian-husky",
+      "name": "Siberian Husky",
+      "size": "medium",
+      "lifeExpectancyYears": 11.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-silky-terrier",
+      "name": "Silky Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-skye-terrier",
+      "name": "Skye Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 12.4,
+      "coat": "long"
+    },
+    {
+      "id": "dog-soft-coated-wheaten-terrier",
+      "name": "Soft Coated Wheaten Terrier",
+      "size": "medium",
+      "lifeExpectancyYears": 13.7,
+      "coat": "long"
+    },
+    {
+      "id": "dog-spanish-water-dog",
+      "name": "Spanish Water Dog",
+      "size": "medium",
+      "lifeExpectancyYears": 13.7,
+      "coat": "long"
+    },
+    {
+      "id": "dog-spinone-italiano",
+      "name": "Spinone Italiano",
+      "size": "large",
+      "lifeExpectancyYears": 11.9,
+      "coat": "long"
+    },
+    {
+      "id": "dog-st-bernard",
+      "name": "St Bernard",
+      "size": "large",
+      "lifeExpectancyYears": 9.3,
+      "coat": "long"
+    },
+    {
+      "id": "dog-staffordshire-bull-terrier",
+      "name": "Staffordshire Bull Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 12,
+      "coat": "short"
+    },
+    {
+      "id": "dog-standard-schnauzer",
+      "name": "Standard Schnauzer",
+      "size": "medium",
+      "lifeExpectancyYears": 13,
+      "coat": "long"
+    },
+    {
+      "id": "dog-sussex-spaniel",
+      "name": "Sussex Spaniel",
+      "size": "medium",
+      "lifeExpectancyYears": 13.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-swedish-valhund",
+      "name": "Swedish Valhund",
+      "size": "small",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-tibetan-mastiff",
+      "name": "Tibetan Mastiff",
+      "size": "large",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-tibetan-spaniel",
+      "name": "Tibetan Spaniel",
+      "size": "small",
+      "lifeExpectancyYears": 15.2,
+      "coat": "long"
+    },
+    {
+      "id": "dog-tibetan-terrier",
+      "name": "Tibetan Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-tornjak",
+      "name": "Tornjak (Bosnian and Herzegovinian-Croatian Shepherd Dog)",
+      "size": "large",
+      "lifeExpectancyYears": null,
+      "coat": "long"
+    },
+    {
+      "id": "dog-toy-fox-terrier",
+      "name": "Toy Fox Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 12.9,
+      "coat": "short"
+    },
+    {
+      "id": "dog-toy-manchester-terrier",
+      "name": "Toy Manchester Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13,
+      "coat": "short"
+    },
+    {
+      "id": "dog-vizsla",
+      "name": "Vizsla",
+      "size": "medium",
+      "lifeExpectancyYears": 13.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-weimaraner",
+      "name": "Weimaraner",
+      "size": "large",
+      "lifeExpectancyYears": 12.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-welsh-springer-spaniel",
+      "name": "Welsh Springer Spaniel",
+      "size": "medium",
+      "lifeExpectancyYears": 14,
+      "coat": "long"
+    },
+    {
+      "id": "dog-welsh-terrier",
+      "name": "Welsh Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.8,
+      "coat": "long"
+    },
+    {
+      "id": "dog-west-highland-white-terrier",
+      "name": "West Highland White Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.4,
+      "coat": "long"
+    },
+    {
+      "id": "dog-whippet",
+      "name": "Whippet",
+      "size": "small",
+      "lifeExpectancyYears": 13.4,
+      "coat": "short"
+    },
+    {
+      "id": "dog-wire-fox-terrier",
+      "name": "Wire Fox Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.5,
+      "coat": "long"
+    },
+    {
+      "id": "dog-yorkshire-terrier",
+      "name": "Yorkshire Terrier",
+      "size": "small",
+      "lifeExpectancyYears": 13.3,
+      "coat": "long"
+    }
+  ],
+  "cats": [
+    {
+      "id": "cat-abyssinian",
+      "name": "Abyssinian",
+      "coat": "short"
+    },
+    {
+      "id": "cat-american-curl-longhair",
+      "name": "American Curl Longhair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-american-curl-shorthair",
+      "name": "American Curl Shorthair",
+      "coat": "short"
+    },
+    {
+      "id": "cat-balinese",
+      "name": "Balinese",
+      "coat": "long"
+    },
+    {
+      "id": "cat-bengal",
+      "name": "Bengal",
+      "coat": "short"
+    },
+    {
+      "id": "cat-bombay",
+      "name": "Bombay",
+      "coat": "short"
+    },
+    {
+      "id": "cat-british-longhair",
+      "name": "British Longhair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-british-shorthair",
+      "name": "British Shorthair",
+      "coat": "short"
+    },
+    {
+      "id": "cat-burmese",
+      "name": "Burmese",
+      "coat": "short"
+    },
+    {
+      "id": "cat-burmilla",
+      "name": "Burmilla",
+      "coat": "short"
+    },
+    {
+      "id": "cat-chartreux",
+      "name": "Chartreux",
+      "coat": "short"
+    },
+    {
+      "id": "cat-cornish-rex",
+      "name": "Cornish Rex",
+      "coat": "short"
+    },
+    {
+      "id": "cat-cymric",
+      "name": "Cymric",
+      "coat": "long"
+    },
+    {
+      "id": "cat-devon-rex",
+      "name": "Devon Rex",
+      "coat": "short"
+    },
+    {
+      "id": "cat-don-sphynx",
+      "name": "Don Sphynx",
+      "coat": "short"
+    },
+    {
+      "id": "cat-egyptian-mau",
+      "name": "Egyptian Mau",
+      "coat": "short"
+    },
+    {
+      "id": "cat-european",
+      "name": "European",
+      "coat": "short"
+    },
+    {
+      "id": "cat-exotic",
+      "name": "Exotic",
+      "coat": "long"
+    },
+    {
+      "id": "cat-german-rex",
+      "name": "German Rex",
+      "coat": "short"
+    },
+    {
+      "id": "cat-japanese-bobtail-shorthair",
+      "name": "Japanese Bobtail Shorthair",
+      "coat": "short"
+    },
+    {
+      "id": "cat-korat",
+      "name": "Korat",
+      "coat": "short"
+    },
+    {
+      "id": "cat-kurilean-bobtail-longhair",
+      "name": "Kurilean Bobtail Longhair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-kurilean-bobtail-shorthair",
+      "name": "Kurilean Bobtail Shorthair",
+      "coat": "short"
+    },
+    {
+      "id": "cat-laperm-longhair",
+      "name": "LaPerm Longhair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-laperm-shorthair",
+      "name": "LaPerm Shorthair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-lykoi",
+      "name": "Lykoi",
+      "coat": "short"
+    },
+    {
+      "id": "cat-maine-coon",
+      "name": "Maine Coon",
+      "coat": "long"
+    },
+    {
+      "id": "cat-manx",
+      "name": "Manx",
+      "coat": "short"
+    },
+    {
+      "id": "cat-neva-masquerade",
+      "name": "Neva Masquerade",
+      "coat": "long"
+    },
+    {
+      "id": "cat-norwegian-forest-cat",
+      "name": "Norwegian Forest Cat",
+      "coat": "long"
+    },
+    {
+      "id": "cat-ocicat",
+      "name": "Ocicat",
+      "coat": "short"
+    },
+    {
+      "id": "cat-oriental-longhair",
+      "name": "Oriental Longhair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-oriental-shorthair",
+      "name": "Oriental Shorthair",
+      "coat": "short"
+    },
+    {
+      "id": "cat-persian",
+      "name": "Persian",
+      "coat": "long"
+    },
+    {
+      "id": "cat-peterbald",
+      "name": "Peterbald",
+      "coat": "short"
+    },
+    {
+      "id": "cat-ragdoll",
+      "name": "Ragdoll",
+      "coat": "long"
+    },
+    {
+      "id": "cat-russian-blue",
+      "name": "Russian Blue",
+      "coat": "short"
+    },
+    {
+      "id": "cat-sacred-birman",
+      "name": "Sacred Birman",
+      "coat": "long"
+    },
+    {
+      "id": "cat-selkirk-rex-longhair",
+      "name": "Selkirk Rex Longhair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-selkirk-rex-shorthair",
+      "name": "Selkirk Rex Shorthair",
+      "coat": "long"
+    },
+    {
+      "id": "cat-siamese",
+      "name": "Siamese",
+      "coat": "short"
+    },
+    {
+      "id": "cat-siberian",
+      "name": "Siberian",
+      "coat": "long"
+    },
+    {
+      "id": "cat-singapura",
+      "name": "Singapura",
+      "coat": "short"
+    },
+    {
+      "id": "cat-snowshoe",
+      "name": "Snowshoe",
+      "coat": "short"
+    },
+    {
+      "id": "cat-sokoke",
+      "name": "Sokoke",
+      "coat": "short"
+    },
+    {
+      "id": "cat-somali",
+      "name": "Somali",
+      "coat": "long"
+    },
+    {
+      "id": "cat-sphynx",
+      "name": "Sphynx",
+      "coat": "short"
+    },
+    {
+      "id": "cat-thai",
+      "name": "Thai",
+      "coat": "short"
+    },
+    {
+      "id": "cat-turkish-angora",
+      "name": "Turkish Angora",
+      "coat": "long"
+    },
+    {
+      "id": "cat-turkish-van",
+      "name": "Turkish Van",
+      "coat": "long"
+    }
+  ]
+}
