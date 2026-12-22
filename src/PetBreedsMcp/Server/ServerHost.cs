@@ -4,6 +4,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using ModelContextProtocol.Protocol;
 using PetBreedsMcp.Data;
+using PetBreedsMcp.Prompts;
 using PetBreedsMcp.Resources;
 using PetBreedsMcp.Tools;
 
@@ -47,9 +48,12 @@ internal static partial class ServerHost
                 server.ServerInstructions = Instructions;
             })
             .WithStdioServerTransport()
-            .WithRequestFilters(filters => filters.AddCallToolFilter(next => ToolCalls.Handle(next, toolLogger)))
+            .WithRequestFilters(filters => filters
+                .AddCallToolFilter(next => ToolCalls.Handle(next, toolLogger))
+                .AddGetPromptFilter(PromptArguments.Handle))
             .WithTools<BreedTools>(ServerJson.Options)
-            .WithResources<BreedResources>();
+            .WithResources<BreedResources>()
+            .WithPrompts([typeof(BreedPrompts)]);
 
         using var host = builder.Build();
         await host.RunAsync();

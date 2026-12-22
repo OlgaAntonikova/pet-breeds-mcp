@@ -22,4 +22,8 @@ internal static class Meanings
     public const string OfCats = Coat + " " + Cats;
 
     public const string All = Coat + " " + Size + " " + LifeExpectancy + " " + Cats;
+
+    /// <summary>What matters for these breeds.</summary>
+    public static string Of(IReadOnlyCollection<Breed> breeds) =>
+        breeds.All(breed => breed is Dog) ? OfDogs : breeds.All(breed => breed is Cat) ? OfCats : All;
 }

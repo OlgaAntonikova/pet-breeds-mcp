@@ -7,8 +7,6 @@ namespace PetBreedsMcp.Tests.Server;
 /// <summary>The tools and the resources as a client sees them, against the file itself.</summary>
 public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<RunningServer>
 {
-    private static readonly JsonElement File = JsonElement.Parse(System.IO.File.ReadAllText(BreedFileTests.BundledPath));
-
     [Theory]
     [InlineData("Beagle", "dog-beagle")]
     [InlineData("beagel", "dog-beagle")]
@@ -39,7 +37,7 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
         var total = (await server.CallAsync("search_breeds", arguments)).GetProperty("totalMatches").GetInt32();
 
         var lists = expected.Split(' ').Select(one => one + "s");
-        total.ShouldBe(lists.Sum(list => Entries(list).Count(entry =>
+        total.ShouldBe(lists.Sum(list => BreedAssertions.Entries(list).Count(entry =>
             entry.GetProperty("name").GetString()!.Split(' ', '-', '(').Any(word => word.StartsWith('B')))));
     }
 
@@ -50,7 +48,7 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
 
         result.GetProperty("breeds").GetArrayLength().ShouldBe(10);
         result.GetProperty("totalMatches").GetInt32().ShouldBe(
-            Entries("dogs").Count(entry => entry.GetProperty("name").GetString()!.Contains("Terrier", StringComparison.Ordinal)));
+            BreedAssertions.Entries("dogs").Count(entry => entry.GetProperty("name").GetString()!.Contains("Terrier", StringComparison.Ordinal)));
     }
 
     [Fact]
@@ -58,13 +56,13 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
     {
         foreach (var (list, species) in new[] { ("dogs", "dog"), ("cats", "cat") })
         {
-            foreach (var entry in Entries(list))
+            foreach (var entry in BreedAssertions.Entries(list))
             {
                 var id = entry.GetProperty("id").GetString()!;
                 var fromTool = await server.CallAsync("get_breed", new() { ["id"] = id });
-                ShouldEqual(fromTool.GetProperty("breed"), entry, species);
-                ShouldBeSourced(fromTool.GetProperty("sources"), species);
-                ShouldBeExplained(fromTool, species);
+                BreedAssertions.ShouldEqual(fromTool.GetProperty("breed"), entry, species);
+                BreedAssertions.ShouldBeSourced(fromTool.GetProperty("sources"), species);
+                BreedAssertions.ShouldBeExplained(fromTool, species);
 
                 var fromResource = await server.ReadAsync($"breeds://breed/{id}");
                 JsonElement.DeepEquals(fromResource, fromTool).ShouldBeTrue(id);
@@ -80,14 +78,14 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
         var resource = await server.ReadAsync(uri);
 
         var breeds = resource.GetProperty("breeds").EnumerateArray().ToList();
-        breeds.Count.ShouldBe(Entries(list).Count);
-        foreach (var (breed, entry) in breeds.Zip(Entries(list)))
+        breeds.Count.ShouldBe(BreedAssertions.Entries(list).Count);
+        foreach (var (breed, entry) in breeds.Zip(BreedAssertions.Entries(list)))
         {
-            ShouldEqual(breed, entry, species);
+            BreedAssertions.ShouldEqual(breed, entry, species);
         }
 
-        ShouldBeSourced(resource.GetProperty("sources"), species);
-        ShouldBeExplained(resource, species);
+        BreedAssertions.ShouldBeSourced(resource.GetProperty("sources"), species);
+        BreedAssertions.ShouldBeExplained(resource, species);
     }
 
     [Fact]
@@ -106,16 +104,16 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
         list.GetProperty("text").GetString()!.ShouldContain("ten breeds of the Balkans that the PetsCare project added");
         resource.GetProperty("dogs").EnumerateArray().SelectMany(source => source.GetProperty("fields").EnumerateArray())
             .Select(field => field.GetString()).Order().ShouldBe(["coat", "lifeExpectancyYears", "name", "size"]);
-        ShouldBeSourced(resource.GetProperty("cats"), "cat");
+        BreedAssertions.ShouldBeSourced(resource.GetProperty("cats"), "cat");
         resource.GetProperty("meaning").GetString()!.ShouldContain("not necessarily long hair");
     }
 
     [Fact]
-    public async Task The_server_offers_what_the_specification_names()
+    public async Task INV_7_the_server_offers_what_the_specification_names()
     {
         var cancellation = TestContext.Current.CancellationToken;
         var tools = await server.Client.ListToolsAsync(cancellationToken: cancellation);
-        tools.Select(tool => tool.Name).Order().ShouldBe(["get_breed", "search_breeds"]);
+        tools.Select(tool => tool.Name).Order().ShouldBe(["compare_breeds", "filter_breeds", "get_breed", "search_breeds"]);
         foreach (var hints in tools.Select(tool => tool.ProtocolTool.Annotations.ShouldNotBeNull()))
         {
             hints.ReadOnlyHint.ShouldBe(true);
@@ -124,11 +122,27 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
             hints.OpenWorldHint.ShouldBe(false);
         }
 
+        (await server.Client.ListPromptsAsync(cancellationToken: cancellation)).Select(prompt => prompt.Name).Order()
+            .ShouldBe(["choose_breed", "compare_breeds_report"]);
         (await server.Client.ListResourcesAsync(cancellationToken: cancellation)).Select(resource => resource.Uri).Order()
             .ShouldBe(["breeds://cats", "breeds://dogs", "breeds://sources"]);
         (await server.Client.ListResourceTemplatesAsync(cancellationToken: cancellation)).Select(template => template.UriTemplate)
             .ShouldBe(["breeds://breed/{id}"]);
         server.Client.ServerInstructions.ShouldNotBeNull().ShouldContain("never from memory");
+    }
+
+    [Theory]
+    [InlineData("get_breed")]
+    [InlineData("filter_breeds")]
+    [InlineData("compare_breeds")]
+    public async Task INV_9_the_description_says_what_long_and_null_mean(string tool)
+    {
+        var tools = await server.Client.ListToolsAsync(cancellationToken: TestContext.Current.CancellationToken);
+
+        var description = tools.Single(offered => offered.Name == tool).Description;
+        description.ShouldContain("not necessarily long hair");
+        description.ShouldContain("size null means that the breed comes in several sizes");
+        description.ShouldContain("null means no data");
     }
 
     [Fact]
@@ -155,48 +169,11 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
     [Fact]
     public async Task INV_8_the_data_file_is_the_same_after_every_tool_was_called()
     {
-        var before = await System.IO.File.ReadAllBytesAsync(BreedFileTests.BundledPath, TestContext.Current.CancellationToken);
+        var before = await File.ReadAllBytesAsync(BreedFileTests.BundledPath, TestContext.Current.CancellationToken);
 
         await server.CallAsync("search_breeds", new() { ["query"] = "pug" });
         await server.CallAsync("get_breed", new() { ["id"] = "dog-pug" });
 
-        (await System.IO.File.ReadAllBytesAsync(BreedFileTests.BundledPath, TestContext.Current.CancellationToken)).ShouldBe(before);
-    }
-
-    private static List<JsonElement> Entries(string list) => [.. File.GetProperty(list).EnumerateArray()];
-
-    /// <summary>The same fields with the same values, and the species besides.</summary>
-    private static void ShouldEqual(JsonElement breed, JsonElement entry, string species)
-    {
-        breed.GetProperty("species").GetString().ShouldBe(species);
-        breed.EnumerateObject().Count().ShouldBe(entry.EnumerateObject().Count() + 1);
-        foreach (var field in entry.EnumerateObject())
-        {
-            JsonElement.DeepEquals(breed.GetProperty(field.Name), field.Value).ShouldBeTrue($"{field.Name} of {entry}");
-        }
-    }
-
-    /// <summary>A result says itself what is easy to misread (SPEC A4).</summary>
-    private static void ShouldBeExplained(JsonElement result, string species)
-    {
-        var meaning = result.GetProperty("meaning").GetString()!;
-        meaning.ShouldContain("not necessarily long hair");
-        string[] others = species == "dog"
-            ? ["size null means that the breed comes in several sizes", "null means no data"]
-            : ["Cats have no size and no life expectancy"];
-        others.ShouldAllBe(part => meaning.Contains(part));
-    }
-
-    /// <summary>Each property has one source, and the coat is credited to no publication.</summary>
-    private static void ShouldBeSourced(JsonElement sources, string species)
-    {
-        var all = sources.EnumerateArray().ToList();
-        string[] properties = species == "dog" ? ["coat", "lifeExpectancyYears", "size"] : ["coat", "name"];
-        all.SelectMany(source => source.GetProperty("fields").EnumerateArray()).Select(field => field.GetString()).Order()
-            .ShouldBe(properties);
-
-        var coat = all.Single(source => source.GetProperty("fields").EnumerateArray().Any(field => field.GetString() == "coat"));
-        coat.GetProperty("url").ValueKind.ShouldBe(JsonValueKind.Null);
-        coat.GetProperty("text").GetString()!.ShouldContain("no publication");
+        (await File.ReadAllBytesAsync(BreedFileTests.BundledPath, TestContext.Current.CancellationToken)).ShouldBe(before);
     }
 }

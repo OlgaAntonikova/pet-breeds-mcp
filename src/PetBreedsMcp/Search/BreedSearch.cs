@@ -32,7 +32,7 @@ internal static class BreedSearch
 
         return [.. breeds
             .Select(breed => (Breed: breed, Name: Words(breed.Name)))
-            .Select(entry => (entry.Breed, SortName: string.Join(' ', entry.Name), Match: Match(wanted, entry.Name)))
+            .Select(entry => (entry.Breed, SortName: SortName(entry.Name), Match: Match(wanted, entry.Name)))
             .Where(entry => entry.Match is not null)
             .OrderBy(entry => entry.Match!.Value.Level)
             .ThenBy(entry => entry.Match!.Value.Edits)
@@ -40,6 +40,11 @@ internal static class BreedSearch
             .ThenBy(entry => entry.Breed.Id, StringComparer.Ordinal)
             .Select(entry => entry.Breed)];
     }
+
+    /// <summary>What to order names by: Š comes with S and a small letter with its capital.</summary>
+    public static string SortName(string name) => SortName(Words(name));
+
+    private static string SortName(string[] words) => string.Join(' ', words);
 
     private static (int Level, int Edits)? Match(string[] wanted, string[] name)
     {

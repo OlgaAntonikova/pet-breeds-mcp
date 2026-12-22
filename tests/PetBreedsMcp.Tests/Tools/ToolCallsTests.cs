@@ -35,6 +35,17 @@ public sealed class ToolCallsTests
     }
 
     [Fact]
+    public async Task A_check_that_fails_itself_is_logged_like_a_tool_that_fails()
+    {
+        var broken = new Tool { Name = "get_breed", InputSchema = JsonElement.Parse("""{"type":"object"}""") };
+
+        var result = await ToolCalls.AnswerAsync(broken, new RequestId(77), null, () => throw new InvalidOperationException(), logger);
+
+        result.IsError.ShouldBe(true);
+        logger.Records.ShouldHaveSingleItem().Exception.ShouldBeOfType<KeyNotFoundException>();
+    }
+
+    [Fact]
     public async Task A_call_that_is_cancelled_is_no_failure()
     {
         await Should.ThrowAsync<OperationCanceledException>(async () =>

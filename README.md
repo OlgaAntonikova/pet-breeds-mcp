@@ -2,13 +2,14 @@
 
 An MCP server in C# that gives Claude read access to a curated, sourced list of dog and cat breeds.
 
-Status: `PHASE-1`. Claude can look a breed up by name and read its card; filtering, comparison and
-prompts come next. The whole plan is in [docs/SPEC.md](docs/SPEC.md).
+Status: `PHASE-2`. Claude can find a breed by name, read its card, filter breeds by size, coat and
+life expectancy, and compare them. Trying it in Claude comes next. The whole plan is in [docs/SPEC.md](docs/SPEC.md).
 
 | | |
 |---|---|
-| Tools | `search_breeds`, `get_breed` |
+| Tools | `search_breeds`, `get_breed`, `filter_breeds`, `compare_breeds` |
 | Resources | `breeds://dogs`, `breeds://cats`, `breeds://sources`, `breeds://breed/{id}` |
+| Prompts | `choose_breed`, `compare_breeds_report` |
 
 ## Build and test
 
@@ -57,3 +58,4 @@ recognises. The coats come from no publication.
 | L-6 | The bundled list is a copy and does not follow PetsCare by itself |
 | L-7 | The server cannot force the model to repeat a figure or a source faithfully |
 | L-8 | A line from the client that is not a valid JSON-RPC message leaves no line in the log, and gets no answer unless its id can be read |
+| L-9 | A broken Unicode escape in an argument of a tool or a prompt, or `arguments` that are no object, get the general error of the SDK, which does not name the parameter, and a log line without the request id |
