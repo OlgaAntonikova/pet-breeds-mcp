@@ -347,8 +347,8 @@ These have priority over everything else.
 
 - Conventional Commits, one logical change each. Before a phase: a short plan, then the owner's
   go-ahead.
-- The repository is <https://github.com/OlgaAntonikova/pet-breeds-mcp>, private until the owner
-  publishes it (`Q-1`).
+- The repository is <https://github.com/OlgaAntonikova/pet-breeds-mcp>, public since
+  2026-12-22 (`Q-1`).
 - The list of breeds is changed only in PetsCare, through its own accept step. The agent never edits
   `data/breeds.json` by hand.
 
@@ -409,6 +409,9 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 
 - What: the server can be understood in seconds and installed with one command. Asked for by the
   owner on 2026-12-22, before the repository becomes public.
+- Closed 2026-12-23: version 1.0.0 is on <https://www.nuget.org/packages/PetBreedsMcp/1.0.0>. The owner
+  installed it with the command of the gate and reported that Claude answered through it. Merged as
+  <https://github.com/OlgaAntonikova/pet-breeds-mcp/pull/7>, 254 tests, CI green.
 - Deliverables: a picture of a real answer in the README; the package `PetBreedsMcp` for nuget.org, a
   .NET tool with the command `pet-breeds-mcp`, its own readme and the manifest `.mcp/server.json`; a
   test that the manifest names the package and the version that is built; a check in CI that the
