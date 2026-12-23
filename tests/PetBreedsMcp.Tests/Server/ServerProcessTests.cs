@@ -36,7 +36,7 @@ public sealed class ServerProcessTests
         answer.RootElement.GetProperty("id").GetInt32().ShouldBe(1);
         var server = answer.RootElement.GetProperty("result").GetProperty("serverInfo");
         server.GetProperty("name").GetString().ShouldBe("pet-breeds");
-        server.GetProperty("version").GetString().ShouldBe("1.0.0");
+        server.GetProperty("version").GetString().ShouldBe("1.0.1");
     }
 
     // The client of the SDK begins with the newer `server/discover` instead of `initialize`.
@@ -52,7 +52,7 @@ public sealed class ServerProcessTests
 
         var server = client.ServerInfo.ShouldNotBeNull();
         server.Name.ShouldBe("pet-breeds");
-        server.Version.ShouldBe("1.0.0");
+        server.Version.ShouldBe("1.0.1");
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public sealed class ServerProcessTests
 
         var first = run.Errors.Split('\n')[0];
         first.ShouldMatch(@"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z info: ");
-        first.ShouldContain("pet-breeds 1.0.0");
+        first.ShouldContain("pet-breeds 1.0.1");
 
         // The Z is true: a local time would be off by the zone of the machine (not seen where that is UTC).
         var written = DateTimeOffset.Parse(first.Split(' ')[0], CultureInfo.InvariantCulture);

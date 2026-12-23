@@ -79,7 +79,7 @@ The file carries neither a version nor its sources, so the server holds them its
 | Data | Source |
 |---|---|
 | dog `size`, `lifeExpectancyYears` | S1: McMillan et al. 2024, *Longevity of companion dog breeds: those at risk from early death*, Scientific Reports 14:531, <https://doi.org/10.1038/s41598-023-50458-w>, CC BY 4.0. Changes made: some breeds were renamed, and figures from fewer than 30 deaths are left out |
-| the list of dog breeds | S1 for 155 of them; ten breeds of the Balkans were added by PetsCare. A name identifies a breed and is not a property that a result has to source |
+| the list of dog breeds | S1: Supplementary Table 5 names all 165. PetsCare selected the 155 breeds of Supplementary Table 3, which the study estimates a life expectancy for, and ten breeds of the Balkans, for which it gives none. Some were renamed. A name identifies a breed and is not a property that a result has to source |
 | the list of cat breeds | S2: FIFe, *Breeds*, <https://fifeweb.org/cats/breeds/> |
 | every `coat` | S3: set by the PetsCare project from general knowledge; no publication stands behind it (`NR-1`) |
 
