@@ -99,9 +99,12 @@ public sealed class ToolAndResourceTests(RunningServer server) : IClassFixture<R
         longevity.GetProperty("url").GetString().ShouldBe("https://doi.org/10.1038/s41598-023-50458-w");
         longevity.GetProperty("license").GetString().ShouldBe("CC BY 4.0");
 
-        // The list of dogs is more than the breeds of the study.
+        // The whole list is from the study, also the ten breeds that it gives no life expectancy.
         var list = resource.GetProperty("dogs").EnumerateArray().Single(source => source.GetProperty("fields")[0].GetString() == "name");
-        list.GetProperty("text").GetString()!.ShouldContain("ten breeds of the Balkans that the PetsCare project added");
+        list.GetProperty("text").GetString()!.ShouldContain("Supplementary Table 5 of McMillan et al. 2024");
+        list.GetProperty("text").GetString()!.ShouldContain("ten breeds of the Balkans it gives none for");
+        list.GetProperty("text").GetString()!.ShouldContain("Changes made:");
+        list.GetProperty("license").GetString().ShouldBe("CC BY 4.0");
         resource.GetProperty("dogs").EnumerateArray().SelectMany(source => source.GetProperty("fields").EnumerateArray())
             .Select(field => field.GetString()).Order().ShouldBe(["coat", "lifeExpectancyYears", "name", "size"]);
         BreedAssertions.ShouldBeSourced(resource.GetProperty("cats"), "cat");

@@ -20,7 +20,9 @@ internal static class Sources
 
     private static readonly Source DogBreeds = new(
         ["name"],
-        "The list of dog breeds: the breeds of McMillan et al. 2024, and ten breeds of the Balkans that the PetsCare project added.",
+        "The list of dog breeds: a selection from Supplementary Table 5 of McMillan et al. 2024, made by the PetsCare project. "
+            + "It holds the 155 breeds the study estimates a life expectancy for, and ten breeds of the Balkans it gives none for. "
+            + "Changes made: some breeds were renamed.",
         "https://doi.org/10.1038/s41598-023-50458-w",
         "CC BY 4.0");
 
