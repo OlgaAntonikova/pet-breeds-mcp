@@ -79,7 +79,7 @@ The file carries neither a version nor its sources, so the server holds them its
 | Data | Source |
 |---|---|
 | dog `size`, `lifeExpectancyYears` | S1: McMillan et al. 2024, *Longevity of companion dog breeds: those at risk from early death*, Scientific Reports 14:531, <https://doi.org/10.1038/s41598-023-50458-w>, CC BY 4.0. Changes made: some breeds were renamed, and figures from fewer than 30 deaths are left out |
-| the list of dog breeds | S1 for 155 of them; ten breeds of the Balkans were added by PetsCare. A name identifies a breed and is not a property that a result has to source |
+| the list of dog breeds | S1: Supplementary Table 5 names all 165. PetsCare selected the 155 breeds of Supplementary Table 3, which the study estimates a life expectancy for, and ten breeds of the Balkans, for which it gives none. Some were renamed. A name identifies a breed and is not a property that a result has to source |
 | the list of cat breeds | S2: FIFe, *Breeds*, <https://fifeweb.org/cats/breeds/> |
 | every `coat` | S3: set by the PetsCare project from general knowledge; no publication stands behind it (`NR-1`) |
 
@@ -347,8 +347,8 @@ These have priority over everything else.
 
 - Conventional Commits, one logical change each. Before a phase: a short plan, then the owner's
   go-ahead.
-- The repository is <https://github.com/OlgaAntonikova/pet-breeds-mcp>, private until the owner
-  publishes it (`Q-1`).
+- The repository is <https://github.com/OlgaAntonikova/pet-breeds-mcp>, public since
+  2026-12-22 (`Q-1`).
 - The list of breeds is changed only in PetsCare, through its own accept step. The agent never edits
   `data/breeds.json` by hand.
 
@@ -409,6 +409,9 @@ Estimates are the agent's work without the owner's reviews: about two days in al
 
 - What: the server can be understood in seconds and installed with one command. Asked for by the
   owner on 2026-12-22, before the repository becomes public.
+- Closed 2026-12-23: version 1.0.0 is on <https://www.nuget.org/packages/PetBreedsMcp/1.0.0>. The owner
+  installed it with the command of the gate and reported that Claude answered through it. Merged as
+  <https://github.com/OlgaAntonikova/pet-breeds-mcp/pull/7>, 254 tests, CI green.
 - Deliverables: a picture of a real answer in the README; the package `PetBreedsMcp` for nuget.org, a
   .NET tool with the command `pet-breeds-mcp`, its own readme and the manifest `.mcp/server.json`; a
   test that the manifest names the package and the version that is built; a check in CI that the

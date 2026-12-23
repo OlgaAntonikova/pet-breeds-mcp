@@ -45,12 +45,12 @@ The limitations, the tests and the source are in the
 
 ## Data and licenses
 
-The code is under the MIT License, which does not cover the bundled list of breeds. The size and the
-life expectancy of dog breeds, and the list of dog breeds except ten that the PetsCare project added,
-are taken from McMillan et al. 2024, *Longevity of companion dog breeds: those at risk from early
-death*, Scientific Reports 14:531, <https://doi.org/10.1038/s41598-023-50458-w>, licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some breeds were renamed, and figures from
-fewer than 30 deaths are left out. The list of cat breeds is that of
+The code is under the MIT License, which does not cover the bundled list of breeds. The list of dog
+breeds, their sizes and their life expectancies are taken from McMillan et al. 2024, *Longevity of
+companion dog breeds: those at risk from early death*, Scientific Reports 14:531,
+<https://doi.org/10.1038/s41598-023-50458-w>, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some breeds were renamed, and figures from fewer
+than 30 deaths are left out. The list of cat breeds is that of
 [FIFe](https://fifeweb.org/cats/breeds/), for which no licence is stated. The coats come from no
 publication.
 

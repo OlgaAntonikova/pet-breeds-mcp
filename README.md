@@ -11,7 +11,7 @@ dotnet tool install --global PetBreedsMcp
 claude mcp add --scope user pet-breeds -- pet-breeds-mcp
 ```
 
-Status: version 1.0.0. Claude can find a breed by name, read its card, filter breeds by size, coat and
+Status: version 1.0.1. Claude can find a breed by name, read its card, filter breeds by size, coat and
 life expectancy, and compare them. The first version is complete, and the
 [check in Claude](#check-in-claude) passed. The whole plan is in [docs/SPEC.md](docs/SPEC.md).
 
@@ -129,20 +129,19 @@ same form; a relative path is taken from the folder of the program.
 
 ## Data
 
-The size and the life expectancy of dog breeds, and the list of dog breeds except ten that PetsCare
-added, are taken from McMillan et al. 2024, *Longevity of
-companion dog breeds: those at risk from early death*, Scientific Reports 14:531,
+The list of dog breeds, their sizes and their life expectancies are taken from McMillan et al. 2024,
+*Longevity of companion dog breeds: those at risk from early death*, Scientific Reports 14:531,
 <https://doi.org/10.1038/s41598-023-50458-w>, licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some breeds were renamed, and figures from
-fewer than 30 deaths are left out. The cat breeds are those [FIFe](https://fifeweb.org/cats/breeds/)
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some breeds were renamed, and figures from fewer
+than 30 deaths are left out. The cat breeds are those [FIFe](https://fifeweb.org/cats/breeds/)
 recognises. The coats come from no publication.
 
 ## License
 
 The code is under the [MIT License](LICENSE). It does not cover `data/breeds.json`. What comes from
-McMillan et al. 2024 there, which is the size and the life expectancy of dog breeds and the list of
-dog breeds except the ten added ones, stays under CC BY 4.0, with the attribution given in
-[Data](#data). The list of cat breeds is that of FIFe, for which no licence is stated.
+McMillan et al. 2024 there, which is the list of dog breeds, their sizes and their life expectancies,
+stays under CC BY 4.0, with the attribution given in [Data](#data). The list of cat breeds is that of
+FIFe, for which no licence is stated.
 
 ## Known limitations
 
